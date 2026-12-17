@@ -1,0 +1,24 @@
+# Title: LG TV Blocklist (safe)
+# Updated: 2026-11-17 17:17 UTC
+# Entries: 18
+# License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+# Localized: al — regional endpoints are NOT audited for this region; verify before use.
+
+address=/ad.lgappstv.com/#
+address=/ads.lgtvcommon.com/#
+address=/adsdtvc.com/#
+address=/al.info.lgsmartad.com/#
+address=/alphonso.tv/#
+address=/al.ad.lgsmartad.com/#
+address=/cdpbeacon.lgtvcommon.com/#
+address=/al.emp.lgsmartplatform.com/#
+address=/eic.api.lgtviot.com/#
+address=/eic.lgtviot.com/#
+address=/eic.nudge.lgtvcommon.com/#
+address=/eic.wiseconfig.lgtvcommon.com/#
+address=/homeprv.lgtvcommon.com/#
+address=/info.lgsmartad.com/#
+address=/initscr.lge.com/#
+address=/lgsmartad.com/#
+address=/recommend.lgtvcommon.com/#
+address=/smart.adtvc.app/#
