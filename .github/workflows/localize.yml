@@ -1,0 +1,45 @@
+name: localize
+
+on:
+  schedule:
+    - cron: "17 23 * * *"   # daily 23:17 UTC, before the Pi-hole Gravity runs at night
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  REGIONS: "al"             # space-separated region prefixes, as the TV's Pi-hole Query Log shows them
+
+jobs:
+  localize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Get the upstream lists
+        run: git clone -q --depth 1 https://github.com/furkan-bayrak/lg-tv-blocklist upstream
+
+      - name: Localize
+        run: |
+          for r in $REGIONS; do
+            python3 -I upstream/scripts/localize.py --region "$r" --out "lists/$r"
+          done
+          git -C upstream rev-parse HEAD > lists/UPSTREAM_COMMIT
+
+      - name: Commit when something changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lists
+          if git diff --cached --quiet; then
+            # GitHub turns scheduled workflows off after 60 days without a commit: keep it alive.
+            age=$(( $(date +%s) - $(git log -1 --format=%ct) ))
+            [ "$age" -gt $((30 * 86400)) ] || { echo "No change."; exit 0; }
+            date -u +%F > lists/LAST_CHECK
+            git add lists/LAST_CHECK
+            git commit -q -m "chore(lists): no upstream change, keep the schedule alive"
+          else
+            git commit -q -m "chore(lists): localize upstream $(cut -c1-7 lists/UPSTREAM_COMMIT)"
+          fi
+          git push -q
